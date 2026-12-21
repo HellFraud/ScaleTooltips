@@ -13,6 +13,8 @@ Choose the version you need from [Releases](https://github.com/HellFraud/ScaleTo
 | 1.21.1 | NeoForge 21.1.x | 21+ | `scale-tooltips-neoforge-1.21.1-1.0.0.jar` |
 | 1.21.8 | Fabric Loader 0.16.9+ | 21+ | `scale-tooltips-fabric-1.21.8-1.0.0.jar` |
 | 26.3 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.3-1.0.0.jar` |
+| 26.4 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.4-1.0.0.jar` |
+| 26.4.1 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.4.1-1.0.0.jar` |
 
 Drop the file into your client's `mods` folder. Fabric API is not required.
 
@@ -28,7 +30,7 @@ build-all.bat
 
 The builds will be collected in `dist`. If you only need one version, you can also go into its directory and run `gradlew.bat build`.
 
-The three versions are separate Gradle projects because they use different mappings and tooltip rendering methods.
+The five versions are separate Gradle projects because they use different mappings and tooltip rendering methods.
 
 ## How it works
 
