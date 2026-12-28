@@ -20,7 +20,7 @@ import net.minecraft.resources.Identifier;
 
 @Mixin(GuiGraphicsExtractor.class)
 public abstract class GuiGraphicsExtractorMixin {
-    private static final String TOOLTIP = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V";
+    private static final String TOOLTIP = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;I)V";
 
     @Shadow
     public abstract Matrix3x2fStack pose();
@@ -41,9 +41,10 @@ public abstract class GuiGraphicsExtractorMixin {
 
     @Inject(method = TOOLTIP, at = @At(value = "INVOKE", target = "Lorg/joml/Matrix3x2fStack;pushMatrix()Lorg/joml/Matrix3x2fStack;", shift = At.Shift.AFTER, remap = false))
     private void scaletooltips$fit(Font font, List<ClientTooltipComponent> components, int x, int y,
-            ClientTooltipPositioner positioner, Identifier background, boolean focused, CallbackInfo ci) {
+            ClientTooltipPositioner positioner, Identifier background, int linesBeforeExtraSpace, CallbackInfo ci) {
+        boolean hasExtraSpace = linesBeforeExtraSpace > 0 && linesBeforeExtraSpace < components.size();
         int width = 0;
-        int height = components.size() == 1 || !focused ? -2 : 0;
+        int height = hasExtraSpace ? 0 : -2;
         for (ClientTooltipComponent component : components) {
             width = Math.max(width, component.getWidth(font));
             height += component.getHeight(font);

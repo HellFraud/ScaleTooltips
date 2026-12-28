@@ -1,0 +1,6 @@
+# Changelog
+
+## 1.0.1
+
+- Fixed Mixin injection failures and startup crashes on Fabric 26.4 and 26.4.1 caused by the changed tooltip method signature.
+- Updated tooltip height calculation for the new extra-line-spacing parameter to keep scaling accurate.
