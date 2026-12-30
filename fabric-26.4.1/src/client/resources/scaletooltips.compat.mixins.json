@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "package": "io.github.hellfraud.scaletooltips.mixin.compat",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "StfuTooltipMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
