@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Fixed long Lore being wrapped to the window width before scaling on Fabric 26.4.1 when Stfu is installed. Original text lines are now preserved while the entire tooltip is scaled.
+
 ## 1.0.1
 
 - Fixed Mixin injection failures and startup crashes on Fabric 26.4 and 26.4.1 caused by the changed tooltip method signature.
