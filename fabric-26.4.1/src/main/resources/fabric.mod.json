@@ -17,10 +17,6 @@
     {
       "config": "scaletooltips.mixins.json",
       "environment": "client"
-    },
-    {
-      "config": "scaletooltips.compat.mixins.json",
-      "environment": "client"
     }
   ],
   "depends": {

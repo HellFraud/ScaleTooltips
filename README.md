@@ -14,7 +14,7 @@
 | 1.21.8 | Fabric Loader 0.16.9+ | 21+ | `scale-tooltips-fabric-1.21.8-1.0.1.jar` |
 | 26.3 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.3-1.0.1.jar` |
 | 26.4 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.4-1.0.1.jar` |
-| 26.4.1 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.4.1-1.0.2.jar` |
+| 26.4.1 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.4.1-1.0.3.jar` |
 
 把文件放进客户端的 `mods` 文件夹。Fabric 无需 Fabric API。
 
