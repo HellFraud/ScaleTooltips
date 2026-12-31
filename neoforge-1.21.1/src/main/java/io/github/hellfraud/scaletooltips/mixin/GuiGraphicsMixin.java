@@ -2,11 +2,12 @@ package io.github.hellfraud.scaletooltips.mixin;
 
 import java.util.List;
 
+import org.joml.Vector2ic;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -29,10 +30,10 @@ public abstract class GuiGraphicsMixin {
     @Shadow
     public abstract int guiHeight();
 
-    @ModifyVariable(method = "renderTooltipInternal(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;)V", at = @At("HEAD"), ordinal = 0)
-    private ClientTooltipPositioner scaletooltips$position(ClientTooltipPositioner positioner) {
-        return (screenWidth, screenHeight, x, y, width, height) -> TooltipScaler.position(
-                screenWidth, screenHeight, width, height,
+    @Redirect(method = "renderTooltipInternal(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;positionTooltip(IIIIII)Lorg/joml/Vector2ic;"))
+    private Vector2ic scaletooltips$position(ClientTooltipPositioner positioner, int screenWidth, int screenHeight,
+            int x, int y, int width, int height) {
+        return TooltipScaler.position(screenWidth, screenHeight, width, height,
                 positioner.positionTooltip(screenWidth, screenHeight, x, y, width, height),
                 positioner == DefaultTooltipPositioner.INSTANCE);
     }
