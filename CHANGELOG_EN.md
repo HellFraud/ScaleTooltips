@@ -8,3 +8,4 @@
 - Updated tooltip height calculation for the new extra-line-spacing parameter to keep scaling accurate.
 - Added GitHub Actions builds for all supported versions and JAR artifact uploads.
 - Unified Fabric 26.4 and 26.4.1 into `scale-tooltips-fabric-26.4.x-1.0.2.jar`, with Minecraft support declared as `>=26.4 <26.5`.
+- Compute final tooltip coordinates after the positioner returns, preventing Stfu from pinning long tooltips to the screen edge using their unscaled dimensions and restoring mouse tracking and edge clamping.
