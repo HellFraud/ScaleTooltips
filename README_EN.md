@@ -11,10 +11,10 @@ Choose the version you need from [Releases](https://github.com/HellFraud/ScaleTo
 | Minecraft | Loader | Java | File |
 | --- | --- | --- | --- |
 | 1.21.1 | NeoForge 21.1.x | 21+ | `scale-tooltips-neoforge-1.21.1-1.0.2.jar` |
-| 1.21.8 | Fabric Loader 0.16.9+ | 21+ | `scale-tooltips-fabric-1.21.8-1.0.1.jar` |
-| 26.3 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.3-1.0.1.jar` |
+| 1.21.8 | Fabric Loader 0.16.9+ | 21+ | `scale-tooltips-fabric-1.21.8-1.0.2.jar` |
+| 26.3 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.3-1.0.2.jar` |
 | 26.4 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.4-1.0.2.jar` |
-| 26.4.1 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.4.1-1.0.3.jar` |
+| 26.4.1 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.4.1-1.0.2.jar` |
 
 Drop the file into your client's `mods` folder. Fabric API is not required.
 
