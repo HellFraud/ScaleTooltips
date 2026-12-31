@@ -6,7 +6,7 @@ version = '1.0.2'
 group = 'io.github.hellfraud.scaletooltips'
 
 base {
-    archivesName = 'scale-tooltips-fabric-26.4.1'
+    archivesName = 'scale-tooltips-fabric-26.4.x'
 }
 
 loom {

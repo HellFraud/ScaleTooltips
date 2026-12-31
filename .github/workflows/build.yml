@@ -48,16 +48,9 @@ jobs:
           path: dist/scale-tooltips-fabric-26.3-1.0.2.jar
           if-no-files-found: error
 
-      - name: Upload Fabric 26.4 jar
+      - name: Upload Fabric 26.4.x jar
         uses: actions/upload-artifact@v4
         with:
-          name: scale-tooltips-fabric-26.4-1.0.2.jar
-          path: dist/scale-tooltips-fabric-26.4-1.0.2.jar
-          if-no-files-found: error
-
-      - name: Upload Fabric 26.4.1 jar
-        uses: actions/upload-artifact@v4
-        with:
-          name: scale-tooltips-fabric-26.4.1-1.0.2.jar
-          path: dist/scale-tooltips-fabric-26.4.1-1.0.2.jar
+          name: scale-tooltips-fabric-26.4.x-1.0.2.jar
+          path: dist/scale-tooltips-fabric-26.4.x-1.0.2.jar
           if-no-files-found: error
