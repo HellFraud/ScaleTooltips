@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import io.github.hellfraud.scaletooltips.TooltipScaler;
@@ -32,11 +32,18 @@ public abstract class GuiGraphicsExtractorMixin {
     @Shadow
     public abstract int guiHeight();
 
-    @Redirect(method = TOOLTIP, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;positionTooltip(IIIIII)Lorg/joml/Vector2ic;"))
-    private Vector2ic scaletooltips$position(ClientTooltipPositioner positioner, int screenWidth, int screenHeight,
-            int x, int y, int width, int height) {
-        return TooltipScaler.position(screenWidth, screenHeight, width, height,
-                positioner.positionTooltip(screenWidth, screenHeight, x, y, width, height),
+    @ModifyVariable(method = TOOLTIP, ordinal = 0, at = @At("STORE"))
+    private Vector2ic scaletooltips$position(Vector2ic origin, Font font, List<ClientTooltipComponent> components,
+            int x, int y, ClientTooltipPositioner positioner, Identifier background, int linesBeforeExtraSpace) {
+        boolean hasExtraSpace = linesBeforeExtraSpace > 0 && linesBeforeExtraSpace < components.size();
+        int width = 0;
+        int height = hasExtraSpace ? 0 : -2;
+        for (ClientTooltipComponent component : components) {
+            width = Math.max(width, component.getWidth(font));
+            height += component.getHeight(font);
+        }
+
+        return TooltipScaler.position(guiWidth(), guiHeight(), width, height, origin,
                 positioner == DefaultTooltipPositioner.INSTANCE);
     }
 

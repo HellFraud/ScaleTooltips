@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -30,11 +30,17 @@ public abstract class GuiGraphicsMixin {
     @Shadow
     public abstract int guiHeight();
 
-    @Redirect(method = "renderTooltipInternal(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;positionTooltip(IIIIII)Lorg/joml/Vector2ic;"))
-    private Vector2ic scaletooltips$position(ClientTooltipPositioner positioner, int screenWidth, int screenHeight,
-            int x, int y, int width, int height) {
-        return TooltipScaler.position(screenWidth, screenHeight, width, height,
-                positioner.positionTooltip(screenWidth, screenHeight, x, y, width, height),
+    @ModifyVariable(method = "renderTooltipInternal(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;)V", ordinal = 0, at = @At("STORE"))
+    private Vector2ic scaletooltips$position(Vector2ic origin, Font font, List<ClientTooltipComponent> components,
+            int x, int y, ClientTooltipPositioner positioner) {
+        int width = 0;
+        int height = components.size() == 1 ? -2 : 0;
+        for (ClientTooltipComponent component : components) {
+            width = Math.max(width, component.getWidth(font));
+            height += component.getHeight();
+        }
+
+        return TooltipScaler.position(guiWidth(), guiHeight(), width, height, origin,
                 positioner == DefaultTooltipPositioner.INSTANCE);
     }
 
