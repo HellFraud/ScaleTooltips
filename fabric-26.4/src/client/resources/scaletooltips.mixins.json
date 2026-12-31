@@ -3,7 +3,8 @@
   "package": "io.github.hellfraud.scaletooltips.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "GuiGraphicsExtractorMixin"
+    "GuiGraphicsExtractorMixin",
+    "StringSplitterMixin"
   ],
   "injectors": {
     "defaultRequire": 1
