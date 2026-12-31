@@ -13,8 +13,8 @@
 | 1.21.1 | NeoForge 21.1.x | 21+ | `scale-tooltips-neoforge-1.21.1-1.0.2.jar` |
 | 1.21.8 | Fabric Loader 0.16.9+ | 21+ | `scale-tooltips-fabric-1.21.8-1.0.2.jar` |
 | 26.3 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.3-1.0.2.jar` |
-| 26.4 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.4-1.0.2.jar` |
-| 26.4.1 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.4.1-1.0.2.jar` |
+| 26.4 / 26.4.1 | Fabric Loader 0.20.1+ | 25+ | `scale-tooltips-fabric-26.4.x-1.0.2.jar` |
+
 
 把文件放进客户端的 `mods` 文件夹。Fabric 无需 Fabric API。
 
@@ -30,7 +30,7 @@ build-all.bat
 
 构建结果会汇总到 `dist`。只需要其中一个版本时，也可以进入对应目录运行 `gradlew.bat build`。
 
-五个版本是独立的 Gradle 工程，因为它们的映射和提示框绘制方式并不相同。
+NeoForge 1.21.1、Fabric 1.21.8、Fabric 26.3 和 Fabric 26.4.x 分别构建；Fabric 26.4 与 26.4.1 共用同一个 `scale-tooltips-fabric-26.4.x-1.0.2.jar`。
 
 ## 它是怎么工作的
 
